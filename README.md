@@ -18,9 +18,8 @@ Most multi-agent demos break down in real business environments for four reasons
 
 **Agentic Executive OS** was engineered from scratch as a **local-first, production-grade hierarchical multi-agent system** (`19,526 LOC` across `113` files and `32` SQLite tables) that automates end-to-end B2B lead discovery, CRM deduplication, 24-hour social & competitor monitoring, Arabic/Technical SEO generation, personalized IMAP HTML drafting, and daily automated QA evaluation—controlled through a **single CEO-Only Command Plane** at **$0.00 LLM inference cost**.
 
-<!-- Visual showcase (add sanitized screenshots/GIF to assets/ then uncomment)
-![Isometric HQ Live Demo](assets/demo-hq-live.gif)
--->
+![Agentic Executive OS — Isometric Interactive HQ](assets/01-isometric-hq.png)
+*Figure 1: Isometric Interactive HQ OS displaying all specialized desks, live runtime state indicators (`RUNNING` / `PAUSED`), active safety mode (`DRY_RUN`), and cumulative token telemetry (`253,148` tokens).*
 
 ---
 
@@ -70,6 +69,21 @@ Every figure below is extracted directly from production SQLite telemetry and ex
 | `freellmapi-default` *(Health / Gateway Fallback)* | 2 | 0 |
 
 </details>
+
+---
+
+## Live Production Interface Showcase
+
+*All screenshots are captured directly from the live production environment with proprietary brand identifiers and client PII redacted.*
+
+| Autonomous Shift Scheduler (CEO-Only Control Plane) | Daily Executive Reports & Execution Telemetry |
+| :---: | :---: |
+| ![Autonomous Shift Plan](assets/02-autonomous-shift-plan.png) | ![Daily Reports & Execution Logs](assets/03-daily-reports-evals.png) |
+| *Scheduled daily shifts (`response`, `scout`, `crm_manager`, `outreach`, `social`) orchestrated via the CEO Command Plane under `DRY_RUN=true`.* | *7-day rolling executive summaries showing `COMPLETED` shift status, LangGraph discovery yields across 27 regions, and daily token tracking.* |
+
+### B2B CRM Pipeline & Outreach Hygiene Dashboard
+![CRM Pipeline Dashboard](assets/04-crm-pipeline-dashboard.png)
+*Live CRM tracking `539` B2B entities (`496` verified emails, `388` high-fit leads ≥75) with outreach send-count badges, multi-axis filtering, and Excel export.*
 
 ---
 
@@ -165,7 +179,10 @@ agentic-executive-os/
 ├── templates/
 │   └── agent_persona_sop.md                   # Generic decoupled Markdown SOP persona template
 └── assets/
-    └── SCREENSHOTS_CHECKLIST.md               # Step-by-step guide for Step 4 visual assets
+    ├── 01-isometric-hq.png                    # Isometric Interactive HQ OS map
+    ├── 02-autonomous-shift-plan.png           # CEO Control Plane & daily shift scheduler
+    ├── 03-daily-reports-evals.png             # Executive daily reports & shift execution logs
+    └── 04-crm-pipeline-dashboard.png          # B2B CRM pipeline, fit scoring & outreach counters
 ```
 
 ---
