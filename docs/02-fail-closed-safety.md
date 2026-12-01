@@ -22,4 +22,5 @@ Out of **25 gated proposals** recorded in `pending_actions`:
 
 ## 2. Mandatory `DRY_RUN` & RBAC Tool Scoping
 * **Zero Autonomous Outbound Sends:** Outreach and Response agents operate strictly in `DRY_RUN` mode—uploading formatted MIME drafts into IMAP `Drafts` rather than sending live external emails.
-* **Least-Privilege Tool Scoping:** Tool availability is enforced server-side per `office_key`. Only the `ceo` can invoke `delegate_to_team`, `save_full_day_plan`, or `propose_prompt_upgrade`; external operators or integrations never receive destructive super-admin privileges, protecting against indirect prompt injection.
+* **Reconciling Dashboard Mail Counters:** The `454` sent emails visible in the Isometric HQ dashboard were **dispatched manually by the human operator** via webmail and synced back from `INBOX.Sent` via IMAP so agents never double-contact leads. The `486` drafts counter reflects cumulative historical drafts in the mailbox/CRM (including the verified `81`-draft automated HTML batch).
+* **Least-Privilege Tool Scoping:** Tool availability is enforced server-side per `office_key`. Only the `ceo` can invoke `delegate_to_agent`, `delegate_to_team`, `save_full_day_plan`, or `propose_prompt_upgrade`; external operators or integrations never receive destructive super-admin privileges, protecting against indirect prompt injection.

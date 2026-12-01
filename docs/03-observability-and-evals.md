@@ -9,8 +9,10 @@ Heavy Docker observability stacks (Postgres + ClickHouse) consume gigabytes of R
 ## 2. Hallucinated Tool-Call Detection
 A deterministic verification pass compares each agent's final output against its actual `tools_called` array. If an agent claims it persisted a schedule, audited IMAP, or mutated CRM records while `tools_called` is empty, the trace is immediately flagged (`hallucinated_tool = 1`) and penalized in daily Evals.
 
-## 3. Daily 4-Axis QA Scorecard (`agent_evals`)
-At the close of every shift, the `telemetry_analyst` scores every active agent on a **100-point rubric (25 points per axis)**:
+## 3. Daily 4-Axis Rule-Based Compliance Scorecard (`agent_evals`)
+At the close of every shift, the `telemetry_analyst` runs a **deterministic deduction rubric** starting at **`100/100`** (25 points per axis) and subtracting points for verifiable operational faults:
+
+> **Important Methodological Note:** A score of `100.0/100` measures **zero detected operational violations** (no tool errors, no hallucinated tool claims, no `DRY_RUN` breaches, no CRM/SEO duplicates). It is an **integrity and compliance gate**, not a semantic LLM-as-a-Judge grading of prose quality or persuasiveness.
 
 | Axis | Max Points | Automated Production Checks |
 | :--- | :---: | :--- |

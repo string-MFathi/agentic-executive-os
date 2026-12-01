@@ -11,7 +11,7 @@
 * **Resolution:** Replaced `.lstrip()` with an anchored regex, added Arabic verb-connector agreement, and leveraged a custom MIME tracking header (`X-AgentOS-Campaign`) to atomically expunge and re-upload all **81/81** corrected drafts without duplicating CRM outreach counters.
 
 ## 3. Separating Interactive Latency from Long-Running Agent Graphs
-* **Insight:** Aggregating raw `AVG(latency_ms)` across all 50 invocations yielded a misleading `503s` figure because 13 multi-step **LangGraph** discovery batches (`scout-profiler-langgraph`) intentionally run for ~30 minutes each, while interactive specialists answer in **0.85s – 9.91s**.
+* **Insight:** Aggregating raw `AVG(latency_ms)` across all 50 invocations yielded a misleading `503s` figure because `11` multi-step **LangGraph** discovery runs (`scout-profiler-langgraph`, out of `13` total `scout` invocations) intentionally run for ~30 minutes each, while interactive specialists answer in **0.85s – 9.91s**.
 * **Resolution:** Instrumented separate latency reporting for interactive orchestration vs. asynchronous discovery graphs.
 
 ## 4. Zero-Idle Local Footprint

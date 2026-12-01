@@ -1,14 +1,14 @@
-# Agentic Executive OS — Production Multi-Agent B2B Operations Engine
+# Agentic Executive OS — Hierarchical Multi-Agent B2B Operations Engine (Live Pilot)
 
 ![Python](https://img.shields.io/badge/Python-16%2C917_LOC-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Control_Plane-009688?logo=fastapi&logoColor=white)
 ![LangGraph](https://img.shields.io/badge/LangGraph-Multi--Step_Discovery-1C3C3C)
 ![SQLite](https://img.shields.io/badge/SQLite-32_Tables_%7C_Zero_Docker-003B57?logo=sqlite&logoColor=white)
 ![Agents](https://img.shields.io/badge/Agents-12_Decoupled_Personas-b8f200?labelColor=0f172a)
-![Inference Cost](https://img.shields.io/badge/Inference_Cost-%240.00_via_FreeLLMAPI-22c55e)
+![Inference](https://img.shields.io/badge/Inference-Free_Tier_via_FreeLLMAPI-22c55e)
 ![Safety](https://img.shields.io/badge/Safety-Fail--Closed_HITL-ef4444)
 
-> **Public Architectural Showcase & Case Study:** This repository documents the system architecture, governance primitives, observability schemas, and verified 13-day production telemetry of a live proprietary multi-agent operations engine. Source code, client PII, credentials, and proprietary domain prompts are intentionally excluded.
+> **Public Architectural Showcase & Case Study:** This repository documents the system architecture, governance primitives, observability schemas, and verified 13-day live pilot telemetry (running in `DRY_RUN` mode) of a proprietary multi-agent operations engine. Source code, client PII, credentials, and proprietary domain prompts are intentionally excluded.
 
 ---
 
@@ -16,30 +16,30 @@
 
 Most multi-agent demos break down in real business environments for four reasons: uncontrolled API costs, unverified tool hallucinations, fragmented multi-chat UX, and unsafe autonomous actions.
 
-**Agentic Executive OS** was engineered from scratch as a **local-first, production-grade hierarchical multi-agent system** (`19,526 LOC` across `113` files and `32` SQLite tables) that automates end-to-end B2B lead discovery, CRM deduplication, 24-hour social & competitor monitoring, Arabic/Technical SEO generation, personalized IMAP HTML drafting, and daily automated QA evaluation—controlled through a **single CEO-Only Command Plane** at **$0.00 LLM inference cost**.
+**Agentic Executive OS** was engineered from scratch as a **local-first hierarchical multi-agent system operated as a 13-day live pilot in `DRY_RUN` mode** (`19,526 LOC` across `113` files and `32` SQLite tables) that automates end-to-end B2B lead discovery, CRM deduplication, 24-hour social & competitor monitoring, Arabic/Technical SEO generation, personalized IMAP HTML drafting, and daily automated QA evaluation—controlled through a **single CEO-Only Command Plane** at **$0.00 observed inference spend** on rate-limited free-tier model pools.
 
 ![Agentic Executive OS — Isometric Interactive HQ](assets/01-isometric-hq.png)
-*Figure 1: Isometric Interactive HQ OS displaying all specialized desks, live runtime state indicators (`RUNNING` / `PAUSED`), active safety mode (`DRY_RUN`), and cumulative token telemetry (`253,148` tokens).*
+*Figure 1: Isometric Interactive HQ OS displaying `9` runtime-controlled desks (`0/9` active off-shift), live state indicators (`RUNNING` / `PAUSED`), active safety mode (`DRY_RUN`), and cumulative telemetry (`253,148` tokens). **Clarification on Mail Counters:** `454` sent reflects human-dispatched emails synced back from `INBOX.Sent` via IMAP (zero autonomous sends); `486` drafts reflects cumulative historical mailbox drafts, including the `81`-draft automated HTML batch.*
 
 ---
 
-## Verified 13-Day Production Telemetry (`2026-11-19` → `2026-12-01`)
+## Verified 13-Day Live Pilot Telemetry (`2026-11-19` → `2026-12-01`, `DRY_RUN` Mode)
 
 Every figure below is extracted directly from production SQLite telemetry and execution logs—zero synthetic benchmarks:
 
 | Production Dimension | Verified Metric | Engineering Proof |
 | :--- | :---: | :--- |
-| **Production Window** | **13 consecutive days** | Continuous autonomous shifts (`2026-11-19` → `2026-12-01`) |
+| **Pilot Window & Mode** | **13 days (`DRY_RUN` Pilot)** | Light-to-moderate live operational pilot (`2026-11-19` → `2026-12-01`, `50` LLM calls) |
 | **System Codebase Scale** | **19,526 LOC (113 files)** | `96` Python files (`16,917` LOC), `1` JS (`1,286` LOC), `4` HTML/CSS (`1,061` LOC), `12` Persona SOPs (`262` LOC) |
 | **Database Architecture** | **32 SQLite tables** | Relational CRM, shift scheduling, inter-agent messaging, tracing, Evals, and Fail-Closed state machine |
-| **LLM Tokens Consumed** | **253,148 tokens** | `227,326` prompt + `25,822` completion across `50` logged invocations (`90%` `ok` rate) |
-| **Total Inference Spend** | **$0.00** | Routed through local `FreeLLMAPI` multi-model gateway (~1B+ aggregated free-tier token pool) |
+| **LLM Tokens Consumed** | **253,148 tokens** | `227,326` prompt + `25,822` completion across `50` invocations (`8` agents logged LLM calls; `90%` `ok`) |
+| **Observed Inference Spend** | **$0.00 (Free Tier)** | Local `FreeLLMAPI` proxy (rate-limited free tiers, not an enterprise SLA; `253k` used vs. upstream free-tier ceilings) |
 | **Interactive Agent Latency** | **0.85s – 9.91s** | Fast interactive orchestration (`archivist: 848ms`, `social: 1.04s`, `ceo: 9.91s`) |
-| **Autonomous Discovery Pipeline** | **13 LangGraph runs** | Deep multi-step web discovery & profiling via `scout-profiler-langgraph` |
-| **Distributed Tracing & QA** | **100.0 / 100 Evals** | Latest daily rubric (`2026-12-01`, `10` agents); **0 hallucinated tool calls**, **0 tool errors** |
+| **Autonomous Discovery Pipeline** | **11 LangGraph runs** | `11` runs on `scout-profiler-langgraph` (+ `2` router/fallback `scout` calls = `13` total `scout` invocations) |
+| **Rule-Based Compliance Evals** | **100.0 / 100 Compliance** | Deduction rubric starting at `100` (`2026-12-01`, `10` agents): verifies **0 tool errors, 0 hallucinations, 0 CRM duplicates** (not an LLM-as-a-Judge quality score) |
 | **Fail-Closed Governance Gate** | **25 gated actions** | `16` executed (`11 DONE` + `5 EXECUTED`), **`8 REJECTED (32%)`**, `1 PENDING` — proves active HITL control |
 | **B2B CRM Managed** | **539 entities** | `496` verified emails, `45` verified phone numbers, **0% internal duplicates** |
-| **Automated IMAP HTML Batch** | **81 / 81 drafts (100%)** | Personalized RTL HTML emails uploaded via IMAP (`DRY_RUN` safe, idempotent headers) |
+| **Automated IMAP HTML Batch** | **81 / 81 drafts (0 auto-sent)** | Automated RTL HTML drafts uploaded to `INBOX.Drafts`; all `454` sent emails in UI were human-sent & IMAP-synced |
 | **Intelligence & Content Output** | **72 social / 78 competitor / 9 SEO** | 24h deduplicated feeds + cumulative Arabic SEO & `JSON-LD` Schema assets |
 | **Shift & Bus Execution** | **38 / 45 shifts (84.4%)** | `6` archived executive daily reports + **`240` logged inter-agent messages** |
 
@@ -89,16 +89,16 @@ Every figure below is extracted directly from production SQLite telemetry and ex
 
 ## System Architecture: CEO-Only Hierarchical Control Plane
 
-Instead of forcing the operator to juggle 10+ disconnected chat panes, every human instruction enters through **one Chief of Staff (CEO Agent)**. The CEO inspects live system state, executes direct tools or invokes `delegate_to_team` with bounded recursion, wakes specialist desks live (`RUNNING` ↔ `PAUSED`) on the Isometric HQ UI, captures distributed SQLite traces, and returns a single grounded executive report.
+Instead of forcing the operator to juggle 10+ disconnected chat panes, every human instruction enters through **one Chief of Staff (CEO Agent)**. The CEO inspects live system state, executes direct tools or delegates via `delegate_to_agent` (single specialist) / `delegate_to_team` (multi-specialist) with bounded recursion, wakes specialist desks live (`RUNNING` ↔ `PAUSED`) on the Isometric HQ UI, captures distributed SQLite traces, and returns a single grounded executive report.
 
 ```mermaid
 flowchart TB
     Operator["Human Operator / Admin (Single Command Interface)"]
     HQ["Isometric Interactive HQ OS (FastAPI + Zero-Idle Dynamic Polling)"]
     CEO["Chief of Staff (CEO Agent) — Orchestrator & Reality Checker"]
-    Gateway["FreeLLMAPI Local Proxy (~1B+ Free Multi-Model Token Pool + Auto Fallback)"]
+    Gateway["FreeLLMAPI Local Proxy (Rate-Limited Free-Tier Multi-Model Router + Fallback)"]
 
-    subgraph Specialists["11 Specialized Agents (Decoupled Markdown SOPs)"]
+    subgraph Specialists["11 Specialist Personas (12 Total w/ CEO; 8 Logged LLM Calls in Pilot)"]
         direction LR
         A1["Discovery & Profiling (LangGraph)"]
         A2["CRM Hygiene & Deduplication"]
@@ -116,8 +116,8 @@ flowchart TB
 
     Operator <--> HQ
     HQ <--> CEO
-    CEO <-->|"OpenAI-Compatible API ($0)"| Gateway
-    CEO <-->|"delegate_to_team (depth < 2)"| Specialists
+    CEO <-->|"OpenAI-Compatible API (Free Tier)"| Gateway
+    CEO <-->|"delegate_to_agent / delegate_to_team (depth < 2)"| Specialists
     Specialists <--> Gateway
     CEO --> DB
     Specialists --> DB
@@ -128,12 +128,17 @@ flowchart TB
 
 ---
 
-## Multi-Model Cost Engineering (`FreeLLMAPI` Integration)
+## Multi-Model Routing (`FreeLLMAPI`) & Why a Text-Based Tool Protocol?
 
-Running a 12-agent autonomous company daily can quickly burn hundreds of dollars in frontier API bills. To achieve **$0.00 production inference spend** without vendor lock-in:
-* **Local OpenAI-Compatible Proxy:** Integrated **`FreeLLMAPI`** locally alongside the Python/FastAPI control plane, unlocking **~1B+ free-tier token capacity** across multiple fast and reasoning models behind one unified endpoint.
-* **Task-Aware Routing & Graceful Fallbacks:** Heavy orchestration and long-form synthesis route through `auto`, high-speed triage/retrieval routes through lightweight flash tiers (`agnes-3.0-flash`), and structured deep lead extraction runs on a stateful **LangGraph** workflow (`scout-profiler-langgraph`).
-* **Strict Context Discipline:** Even with massive free headroom, bounded sliding-window memory and `Zero-Idle` scheduling keep latency low and prevent context pollution.
+### 1. Free-Tier Routing & Honest Cost Boundaries
+To validate the architecture during this 13-day pilot without upfront API bills, the engine connects to a local OpenAI-compatible **`FreeLLMAPI`** proxy aggregating free-tier upstream models (commonly advertised at ~1B+ theoretical aggregate capacity across providers; **actual pilot usage was `253,148` tokens at `$0.00`**).
+* **Trade-Off & Production Caveat:** Free-tier pools carry upstream rate limits, variable latency, and no commercial SLA. Because the proxy speaks standard OpenAI APIs, migrating to paid SLA-backed models (OpenAI, Anthropic, Gemini) requires changing only a base URL and API key.
+* **Workload Splitting:** Interactive synthesis routes via `auto` (`238,922` tokens), fast retrieval uses `agnes-3.0-flash` (`1,496` tokens), and deep discovery runs on `scout-profiler-langgraph` (`11` runs / `12,730` tokens).
+
+### 2. Architectural Choice: `[[TOOL:name]]{json}[[/TOOL]]` vs. Native Function Calling
+Instead of relying exclusively on OpenAI-style native `tool_calls`, the orchestrator uses a structured delimiter protocol (`[[TOOL:name]]{json}[[/TOOL]]`) with strict JSON validation and retry loops.
+* **Why:** Heterogeneous free-tier models routed behind `FreeLLMAPI` have inconsistent or missing support for native function-calling schemas. A text-delimiter contract makes every agent **model-agnostic** across any chat-completion model.
+* **Known Trade-Off:** Text protocols require stricter output parsing, explicit hallucinated-tool detection (matching text claims against executed calls), and slightly higher prompt-instruction overhead compared to native structured tool schemas. On paid SLA providers, swapping to native structured tool calling is straightforward.
 
 ---
 
@@ -141,12 +146,12 @@ Running a 12-agent autonomous company daily can quickly burn hundreds of dollars
 
 | Competency | Production Implementation |
 | :--- | :--- |
-| **Multi-Agent Orchestration** | Hierarchical CEO-Only Control Plane, `delegate_to_team`, bounded recursion (`depth < 2`), and `240` structured handoffs on `agent_messages`. |
+| **Multi-Agent Orchestration** | Hierarchical CEO-Only Control Plane (`1` CEO + `11` specialist SOPs; `8` LLM-invoked in pilot), `delegate_to_agent` / `delegate_to_team`, bounded recursion (`depth < 2`), and `240` logged handoffs. |
 | **Stateful Agent Graphs** | **LangGraph** discovery & profiling workflow (`scout-profiler-langgraph`) integrated seamlessly with deterministic CRM validation. |
 | **Decoupled Prompt Engineering** | `12` version-controlled Markdown SOP personas (`agents/personas/*.md`) enforcing domain invariants, delivery contracts, and anti-patterns. |
 | **Fail-Closed HITL Governance** | Atomic SQLite claim transitions (`PENDING → CLAIMED → EXECUTED/REJECTED`), mandatory `DRY_RUN` outbound policy, and role-scoped tool RBAC. |
 | **Zero-Docker Observability** | OpenTelemetry-style `trace_id` / `span_id` / `parent_span_id` tracing in SQLite + regex-backed **Hallucinated Tool-Call Detection**. |
-| **Automated Agent Evals** | Daily 4-axis **100-point QA Scorecard** (`Tool Integrity`, `Groundedness`, `Safety`, `Output Quality`) flagging any agent `< 80/100`. |
+| **Rule-Based Compliance Evals** | Daily 4-axis **100-point deduction rubric** (starts at 100, deducts for tool errors, hallucinations, `DRY_RUN` breaches, or CRM/SEO duplicates) — distinct from semantic LLM-as-a-Judge scoring. |
 | **Closed-Loop Prompt Optimization** | On-demand optimizer reading failing traces/evals to generate surgical `git diff` patches committed only after human approval. |
 | **Real-World Protocol Integration** | Multi-agent IMAP/SSL MIME HTML drafting pipeline (`81/81` idempotent uploads), CRM deduplication, and macOS `launchd` `Zero-Idle` automation. |
 
